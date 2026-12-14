@@ -21,4 +21,7 @@ function htmlSeoPlugin() {
 export default defineConfig({
   plugins: [htmlSeoPlugin(), react(), tailwindcss()],
   base: '/Portafolio/',
+  build: {
+    assetsInlineLimit: (filePath) => /[\\/]assets[\\/]projects[\\/]/.test(filePath) ? false : undefined,
+  },
 })

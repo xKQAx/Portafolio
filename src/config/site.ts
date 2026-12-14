@@ -15,6 +15,8 @@ export const projectsMeta: ProjectMeta[] = [
   { id: 'opmy', private: false, url: 'https://opmypacificgroup.com/' },
 ]
 
+export const opmyUrl = projectsMeta.find(({ id }) => id === 'opmy')?.url
+
 /**
  * Endpoint de Formspree para el formulario de contacto.
  * Crear formulario en https://formspree.io y reemplazar con tu endpoint.

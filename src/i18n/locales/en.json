@@ -232,5 +232,246 @@
     "perfBlocking": "Loading all resources…",
     "perfLoadedCount": "In view",
     "perfChunkLoading": "Fetching chunk…"
+  },
+  "redesign": {
+    "navigation": "Main navigation",
+    "buildNav": "Build your system",
+    "contactNav": "Contact",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "cta": "Tell me about your project",
+    "headline": "Websites and systems\nthat organize\nyour business.",
+    "intro": "I build custom websites and business management systems. These are two of my projects.",
+    "windowHint": "Select a project to view its gallery.",
+    "galleryOpmy": "View the OPMY gallery",
+    "galleryAlonso": "View the Alonso Landscape gallery",
+    "pauseMotion": "Pause background and project card motion",
+    "resumeMotion": "Resume background and project card motion",
+    "opmyLink": "Visit the OPMY site",
+    "yourProject": "Your project",
+    "showOpmy": "Bring the OPMY window forward",
+    "showSystem": "Bring the management system window forward",
+    "privateSystem": "Private system",
+    "systemExample": "Sample view",
+    "serviceLabel": "Services",
+    "projectPreview": "Service preview",
+    "viewsLabel": "Demo views",
+    "exampleData": "Sample data",
+    "services": {
+      "system": {
+        "title": "Custom management system",
+        "description": "Orders, projects, inventory, customers and scheduling, organized around how you work. Each person sees what they need."
+      },
+      "web": {
+        "title": "Website or landing page",
+        "description": "A fast, responsive site that explains what you do and helps customers get in touch."
+      },
+      "support": {
+        "title": "Support and improvements",
+        "description": "Updates, maintenance and new features as your business changes."
+      }
+    },
+    "supportOptions": {
+      "heading": "What would you like to improve?",
+      "fix": {
+        "title": "Fix an issue",
+        "heading": "Get a broken feature working again",
+        "first": "A form has stopped delivering messages.",
+        "second": "An update broke a screen or workflow.",
+        "outcome": "Includes diagnosis, a fix, and a test of the affected workflow."
+      },
+      "performance": {
+        "title": "Improve performance",
+        "heading": "Make your site load faster",
+        "first": "The homepage takes too long to load on phones.",
+        "second": "Large images slow the page down or shift the layout.",
+        "outcome": "I measure the issue, apply the highest-priority fixes, and compare results."
+      },
+      "feature": {
+        "title": "Add a feature",
+        "heading": "Adapt your existing site or system to a new workflow",
+        "first": "You need a new field in your quote form.",
+        "second": "Your team needs additional filters or permissions.",
+        "outcome": "We agree on the scope and you test the new feature before it goes live."
+      },
+      "contact": "Discuss an improvement"
+    },
+    "views": {
+      "overview": "Overview",
+      "orders": "Orders",
+      "inventory": "Inventory",
+      "suppliers": "Suppliers",
+      "stats": "Analytics",
+      "clients": "Customers"
+    },
+    "buildTitle": "Build a system for your business.",
+    "buildIntro": "Build your system in four steps and include your choices in your message.",
+    "businessStep": "Your business type",
+    "presetStep": "What do you want to manage?",
+    "modulesStep": "Customize the modules",
+    "nameStep": "Your business name",
+    "requestSystem": "Request this system",
+    "previewMode": "Preview mode",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "modulesLabel": "Modules",
+    "businesses": {
+      "field": "Field services",
+      "retail": "Retail or distribution",
+      "food": "Restaurant or café"
+    },
+    "businessNames": {
+      "field": "Valley Gardens",
+      "retail": "Central Store",
+      "food": "Park Café"
+    },
+    "presets": {
+      "general": "General management",
+      "stock": "Inventory manager",
+      "tasks": "Internal operations",
+      "procurement": "Purchasing and suppliers",
+      "all": "All in one"
+    },
+    "modules": {
+      "orders": "Orders",
+      "inventory": "Inventory",
+      "suppliers": "Suppliers",
+      "stats": "Analytics",
+      "clients": "Customers",
+      "access": "User access"
+    },
+    "draftBusiness": "Business: {{business}}",
+    "draftType": "Type: {{type}}",
+    "draftPreset": "System: {{preset}}",
+    "draftModules": "Modules: {{modules}}",
+    "sample": {
+      "mulch": "Mulch",
+      "stone": "River rock",
+      "turf": "Sod",
+      "soap": "Soap",
+      "gloves": "Gloves",
+      "boxes": "Boxes",
+      "coffee": "Coffee",
+      "milk": "Milk",
+      "bread": "Bread"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "sales": "Sales",
+      "warehouse": "Warehouse"
+    },
+    "metrics": {
+      "sales": "Sales, 7 days",
+      "pending": "Pending orders",
+      "low": "Low in stock",
+      "reminder": "Open reminders"
+    },
+    "orderStatus": {
+      "0": "Pending",
+      "1": "On the way",
+      "2": "Delivered"
+    },
+    "dashboard": {
+      "operation": "Operations",
+      "analysis": "Analysis",
+      "management": "Management",
+      "role": "Demo role",
+      "remindersCount": "3 reminders",
+      "moduleCount_one": "{{count}} module",
+      "moduleCount_other": "{{count}} modules",
+      "sales": "Sales",
+      "salesChange": "+12% vs. the previous period",
+      "reminders": "Reminders",
+      "restock": "Restock inventory",
+      "callback": "Call a customer",
+      "renew": "Renew insurance",
+      "units": "units",
+      "newProduct": "New product",
+      "quantity": "Qty.",
+      "add": "Add",
+      "added": "Added {{name}}.",
+      "dataNote": "Try your own sample data.",
+      "empty": "Choose another role or enable more modules to see data."
+    },
+    "aboutTitle": "About me",
+    "bio": "I study Software Engineering at Universidad de Santander and expect to graduate in January 2027. From Bucaramanga, Colombia, I build websites and custom management systems for clients in the U.S. and Australia. We test and review each delivery together.",
+    "resume": "View résumé",
+    "profileStats": {
+      "clients": "international clients",
+      "countries": "countries: U.S. and Australia",
+      "support": "post-launch support"
+    },
+    "tools": "Tools",
+    "spanish": "Native Spanish",
+    "english": "B1 English",
+    "processTitle": "How I approach a project",
+    "steps": {
+      "talk": {
+        "title": "We talk",
+        "description": "I learn what you need and what problem you want to solve."
+      },
+      "plan": {
+        "title": "We agree on a plan",
+        "description": "We agree on what to build, in which order and how much each module costs."
+      },
+      "build": {
+        "title": "I build and show you",
+        "description": "We work in stages so you can review each delivery."
+      },
+      "deliver": {
+        "title": "I deliver and support",
+        "description": "I get the project running and can help after launch."
+      }
+    },
+    "contactTitle": "Tell me what you need.",
+    "contactIntro": "I reply directly by email. Tell me about your business and what you currently do by hand.",
+    "yourSystem": "Your system configuration",
+    "emailLink": "Email me",
+    "messageLabel": "Tell me what you need",
+    "invalidEmail": "Enter a valid email address.",
+    "interestLabel": "I’m interested in",
+    "interests": {
+      "system": "Custom system",
+      "web": "Website",
+      "support": "Support and improvements"
+    },
+    "emailSubject": "Project inquiry",
+    "mailNote": "Submitting opens your email app with the message filled in.",
+    "mailReady": "Your message is ready to send from your email app.",
+    "footerNote": "The system builder uses sample data. Project galleries show screenshots.",
+    "exploreOpmy": "Explore OPMY here",
+    "coverOpmy": "OPMY Pacific Group homepage",
+    "coverAlonso": "Alonso Landscape management dashboard",
+    "opmyPreviewMode": "OPMY preview",
+    "liveWebsite": "Interactive site",
+    "screenCaptures": "Screenshots",
+    "liveLoading": "Loading the OPMY site…",
+    "liveUnavailable": "The live view is unavailable. You can browse the screenshots or open the original site.",
+    "opmyFrameTitle": "Interactive OPMY Pacific Group website",
+    "expandCapture": "Open larger view",
+    "zoomCapture": "Zoom in",
+    "fitCapture": "Fit to width",
+    "previousCapture": "Previous screenshot",
+    "nextCapture": "Next screenshot",
+    "closeCapture": "Close larger view",
+    "captureAlt": "{{project}} screenshot · {{page}}",
+    "captureLabels": {
+      "dashboard": "Main dashboard",
+      "calendarDashboard": "Second dashboard",
+      "worksheets": "Worksheets",
+      "workCalendar": "Work calendar",
+      "orderCalendar": "Order calendar",
+      "orderHistory": "Order history",
+      "progress": "Work progress",
+      "worker": "Worker view",
+      "home": "Home",
+      "services": "Services",
+      "solar": "Solar panels",
+      "pressure": "Pressure washing",
+      "facade": "High-rise façades",
+      "maintenance": "Maintenance",
+      "estimates": "Estimates",
+      "contact": "Contact"
+    }
   }
 }

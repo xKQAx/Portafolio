@@ -1,85 +1,43 @@
 import { useTranslation } from 'react-i18next'
-import { Button } from '../ui/Button'
-import { getCvUrl } from '../../config/site'
+import { alonsoCover, alonsoCoverCompact, opmyCover, opmyCoverCompact } from '../../config/projects'
+import { PreviewChrome } from '../ui/PreviewChrome'
 
-export function Hero() {
-  const { t, i18n } = useTranslation('translation', { keyPrefix: 'hero' })
-  const cvUrl = getCvUrl(i18n.language)
-
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
+export function Hero({ onExplore }: { onExplore: (project: 'system' | 'web') => void }) {
+  const { t } = useTranslation('translation', { keyPrefix: 'redesign' })
+  const headline = t('headline')
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen min-h-[100dvh] flex items-center justify-center overflow-hidden"
-      style={{
-        paddingTop: 'max(5rem, env(safe-area-inset-top))',
-        paddingBottom: 'max(6rem, env(safe-area-inset-bottom))',
-        paddingLeft: 'max(var(--section-padding-x), env(safe-area-inset-left))',
-        paddingRight: 'max(var(--section-padding-x), env(safe-area-inset-right))',
-      }}
-    >
-      {/* Fondos en capas para profundidad */}
-      <div
-        className="absolute inset-0 -z-10"
-        aria-hidden
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(15, 23, 42, 0.97) 0%, rgba(15, 23, 42, 0.92) 40%, rgba(30, 41, 59, 0.9) 100%)',
-        }}
-      />
-      <div
-        className="absolute inset-0 -z-10 opacity-40"
-        aria-hidden
-        style={{
-          backgroundImage: `radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.18) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(30, 58, 138, 0.12) 0%, transparent 40%)`,
-        }}
-      />
-      {/* Rejilla sutil */}
-      <div
-        className="absolute inset-0 -z-10 opacity-[0.03]"
-        aria-hidden
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      <div className="container-section max-w-2xl text-center relative">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100 mb-2 animate-slide-up tracking-tight break-words">
-          {t('role')}
+    <section className="portfolio-container portfolio-hero" id="hero">
+      <div className="hero-copy">
+        <h1 aria-label={headline.replaceAll('\n', ' ')}>
+          {headline.split('\n').map((line) => (
+            <span className="hero-title-line" key={line} aria-hidden="true"><span>{line}</span></span>
+          ))}
         </h1>
-        <p className="text-base sm:text-lg text-blue-400 font-medium mb-3 animate-slide-up delay-1">
-          {t('name')}
-        </p>
-        <p className="text-slate-400 text-base sm:text-lg mb-6 sm:mb-8 max-w-xl mx-auto animate-slide-up delay-2 leading-relaxed">
-          {t('tagline')}
-        </p>
-        <div className="flex flex-wrap gap-3 sm:gap-4 justify-center animate-slide-up delay-3">
-          <Button onClick={scrollToContact}>{t('ctaContact')}</Button>
-          <Button variant="secondary" onClick={scrollToProjects}>
-            {t('ctaProjects')}
-          </Button>
-          {cvUrl && (
-            <Button
-              asAnchor
-              href={cvUrl}
-              external
-              variant="ghost"
-              className="border-slate-500 text-slate-300 hover:text-slate-100 hover:border-slate-400"
-            >
-              {t('ctaCv')}
-            </Button>
-          )}
+        <p>{t('intro')} <span className="desktop-hint">{t('windowHint')}</span></p>
+        <div className="hero-actions">
+          <a className="portfolio-button" href="#contact">{t('cta')}</a>
+          <a className="portfolio-button button-outline" href="#projects" onClick={() => onExplore('web')}>{t('exploreOpmy')}</a>
         </div>
+      </div>
+      <div className="project-stage portfolio-grid">
+        <div className="stage-sweep" aria-hidden="true" />
+        <div className="stage-outline" aria-hidden="true"><i /><i /><i /><i /></div>
+        <a className="stage-new" href="#contact"><span aria-hidden="true">+</span>{t('yourProject')}</a>
+        <a className="stage-project stage-opmy" href="#projects" onClick={() => onExplore('web')} aria-label={t('galleryOpmy')}>
+          <PreviewChrome label="opmypacificgroup.com">
+            <img className="stage-cover" src={opmyCover} srcSet={opmyCoverCompact + ' 480w, ' + opmyCover + ' 960w'}
+              sizes="(max-width: 760px) 46vw, (max-width: 1440px) 34vw, 440px" alt="" width={960} height={600} fetchPriority="high" />
+          </PreviewChrome>
+          <span className="stage-project-label" aria-hidden="true">OPMY <b>↘</b></span>
+        </a>
+        <a className="stage-project stage-system" href="#projects" onClick={() => onExplore('system')} aria-label={t('galleryAlonso')}>
+          <PreviewChrome label={t('privateSystem') + ' · Alonso Landscape'}>
+            <img className="stage-cover" src={alonsoCover} srcSet={alonsoCoverCompact + ' 480w, ' + alonsoCover + ' 960w'}
+              sizes="(max-width: 760px) 46vw, (max-width: 1440px) 25vw, 320px" alt="" width={960} height={600} decoding="async" />
+          </PreviewChrome>
+          <span className="stage-project-label" aria-hidden="true">Alonso Landscape <b>↘</b></span>
+        </a>
       </div>
     </section>
   )

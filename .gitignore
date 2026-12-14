@@ -28,3 +28,7 @@ dist-ssr
 
 # Documentación y datos locales (no subir al repo)
 docs/
+
+# Capturas fuente. Las vistas seleccionadas se sirven desde src/assets/projects.
+/capturas_alonso/
+/capturas_opmy/

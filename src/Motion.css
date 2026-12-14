@@ -1,0 +1,213 @@
+.portfolio-mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: radial-gradient(ellipse at 68% 43%, #000 18%, #000b 57%, #0003 100%);
+  opacity: .68;
+}
+
+.portfolio-atmosphere[data-moving="false"],
+.portfolio-atmosphere[data-moving="false"]::before,
+.portfolio-atmosphere[data-moving="false"]::after {
+  animation-play-state: paused;
+}
+
+.ambient-toggle {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  border: 1px solid var(--kqa-line);
+  border-radius: 9px;
+  color: var(--kqa-muted);
+}
+.ambient-toggle:hover, .ambient-toggle:focus-visible {
+  color: var(--kqa-accent);
+  border-color: var(--kqa-accent);
+}
+.ambient-toggle-icon {
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+  border-radius: 1px;
+}
+.ambient-toggle[data-paused="true"] .ambient-toggle-icon {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 760px) {
+  .ambient-toggle { width: 40px; height: 40px; flex-basis: 40px; }
+  .portfolio-mesh { opacity: .56; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-toggle { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .stage-project {
+    --float-up: -11px;
+    --float-down: 6px;
+    --float-side: 4px;
+    --float-angle: .8deg;
+    animation:
+      hero-window-in .98s .28s cubic-bezier(.2, .84, .21, 1.12) backwards,
+      project-float 6.9s 1.26s ease-in-out infinite;
+  }
+  main .stage-system {
+    --float-up: 7px;
+    --float-down: -10px;
+    --float-side: -4px;
+    --float-angle: -.65deg;
+    animation-delay: .46s, 1.44s;
+    animation-duration: .98s, 8s;
+  }
+  main[data-ambient="paused"] .stage-project,
+  main .stage-project:is(:hover, :focus-visible, :active) {
+    animation-play-state: running, paused;
+  }
+
+  .service-item[data-reveal="pending"]:not(:focus-within) { translate: -16px 0; }
+  .service-item::before {
+    display: block;
+    content: "";
+    margin-top: -1px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--kqa-accent), transparent 80%);
+    opacity: 0;
+  }
+  .service-item[data-active="true"][data-reveal="visible"]::before {
+    animation: service-trace .72s ease-out;
+    transform-origin: left;
+  }
+  .service-panel,
+  .capture-image,
+  .support-example-copy {
+    animation: gallery-open .56s cubic-bezier(.21, .82, .28, 1) backwards;
+  }
+  .gallery-thumbnails button {
+    animation: gallery-thumbnail-in .52s var(--motion-step, 0s) cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .gallery-thumbnails button[aria-pressed="true"] { box-shadow: 0 0 12px #5b9bf028; }
+
+  .builder-steps > li[data-reveal="pending"]:not(:focus-within) { translate: -20px 0; }
+  .builder-steps > li[data-reveal="visible"]::before {
+    animation: motion-node-in .62s var(--reveal-delay, 0s) cubic-bezier(.21, .81, .22, 1.2) backwards;
+  }
+  .builder-preview[data-reveal="visible"] .dashboard-metrics > div {
+    animation: dashboard-metric-in .6s var(--motion-step, 0s) cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .portfolio-chip {
+    transition: background-color .24s ease, color .24s ease, border-color .24s ease, box-shadow .26s ease, translate .23s ease;
+  }
+  .portfolio-chip[aria-pressed="true"] { box-shadow: 0 0 15px #5b9bf025; }
+
+  .about-stats dd { transform-origin: left bottom; }
+  .about-stats [data-reveal="visible"] dd {
+    animation: profile-stat-in .7s var(--reveal-delay, 0s) cubic-bezier(.21, .81, .28, 1.15) backwards;
+  }
+  .about-tools[data-reveal="visible"] li {
+    animation: tool-chip-in .55s var(--motion-step, 0s) cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .process-steps li[data-reveal="pending"]:not(:focus-within) { translate: 0 14px; }
+  .process-steps li[data-reveal="visible"] > div {
+    animation: process-copy-in .56s calc(var(--reveal-delay, 0s) + .19s) cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .process-steps li:not(:last-child)[data-reveal="visible"]::before {
+    content: "";
+    position: absolute;
+    inset: 20px 0 auto 43px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #9bc8ff 48%, transparent 84%) no-repeat;
+    background-size: 34px 100%;
+    animation: connector-pulse .8s calc(var(--reveal-delay, 0s) + .16s) ease-out both;
+    pointer-events: none;
+  }
+
+  .portfolio-contact-form[data-reveal="pending"]:not(:focus-within) { translate: 0 28px; scale: .975; }
+  .contact-field[data-reveal="pending"]:not(:focus-within) { translate: 9px 0; }
+  .contact-field :is(input, textarea) {
+    transition: border-color .24s ease, box-shadow .25s ease;
+  }
+  .contact-field :is(input, textarea):focus { box-shadow: 0 0 20px #5b9bf024; }
+
+  :is(.gallery-thumbnails button, .dashboard-metrics > div, .about-tools li):nth-child(2) { --motion-step: .04s; }
+  :is(.gallery-thumbnails button, .dashboard-metrics > div, .about-tools li):nth-child(3) { --motion-step: .08s; }
+  :is(.gallery-thumbnails button, .dashboard-metrics > div, .about-tools li):nth-child(4) { --motion-step: .12s; }
+  :is(.gallery-thumbnails button, .dashboard-metrics > div, .about-tools li):nth-child(5) { --motion-step: .16s; }
+  :is(.gallery-thumbnails button, .dashboard-metrics > div, .about-tools li):nth-child(6) { --motion-step: .20s; }
+  :is(.gallery-thumbnails button, .dashboard-metrics > div, .about-tools li):nth-child(n + 7) { --motion-step: .24s; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  main .stage-project { --float-up: -5px; --float-down: 3px; --float-side: 2px; }
+  main .stage-system { --float-up: 4px; --float-down: -5px; --float-side: -2px; }
+  .process-steps li:not(:last-child)[data-reveal="visible"]::before {
+    inset: 36px auto 0 17px;
+    width: 2px;
+    height: auto;
+    background-image: linear-gradient(transparent 0%, #9bc8ff 48%, transparent 84%);
+    background-size: 100% 26px;
+    animation-name: connector-pulse-vertical;
+  }
+}
+
+@keyframes project-float {
+  0%, 100% { transform: none; }
+  25% { transform: translate(var(--float-side), var(--float-up)) rotate(var(--float-angle)); }
+  72% { transform: translate(0, var(--float-down)); }
+}
+@keyframes service-trace {
+  0% { opacity: 0; transform: scaleX(0); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes gallery-open {
+  from { opacity: .2; clip-path: inset(3% 3% 4% round 10px); scale: .985; }
+  to { opacity: 1; clip-path: inset(0); scale: 1; }
+}
+@keyframes gallery-thumbnail-in {
+  from { opacity: .25; transform: translateY(7px) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dashboard-metric-in {
+  from { opacity: .25; translate: 0 -9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes profile-stat-in {
+  from { opacity: .3; scale: .63; translate: 0 4px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes tool-chip-in {
+  from { opacity: 0; translate: -6px 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes motion-node-in {
+  from { opacity: 0; scale: .45; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes process-copy-in {
+  from { opacity: .3; translate: 0 7px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes connector-pulse {
+  0% { opacity: 0; background-position: left; }
+  25% { opacity: 1; }
+  100% { opacity: 0; background-position: right; }
+}
+@keyframes connector-pulse-vertical {
+  0% { opacity: 0; background-position: top; }
+  25% { opacity: 1; }
+  100% { opacity: 0; background-position: bottom; }
+}

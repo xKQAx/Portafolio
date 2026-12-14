@@ -5,7 +5,7 @@
   --color-portfolio-bg: #0f172a;
   --color-portfolio-surface: #1e293b;
   --color-portfolio-border: rgba(148, 163, 184, 0.2);
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
 
   /* Breakpoints estándar (alineados con Tailwind v4) para referencia/documentación */
   --breakpoint-sm: 40rem;   /* 640px */

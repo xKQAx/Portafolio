@@ -1,35 +1,36 @@
 import { useTranslation } from 'react-i18next'
-import { Section } from '../ui/Section'
-import { Card } from '../ui/Card'
+import { alonsoCaptures } from '../../config/projects'
+import type { ServiceKey } from '../../config/projects'
+import { ProjectGallery } from '../ui/ProjectGallery'
+import { OpmyShowcase } from './OpmyShowcase'
+import { SupportOptions } from './SupportOptions'
 
-const SERVICE_KEYS = ['management', 'website', 'support'] as const
+const serviceKeys: ServiceKey[] = ['system', 'web', 'support']
 
-export function Services() {
-  const { t } = useTranslation('translation', { keyPrefix: 'services' })
+export function Services({ active, onSelect }: { active: ServiceKey; onSelect: (service: ServiceKey) => void }) {
+  const { t } = useTranslation('translation', { keyPrefix: 'redesign' })
 
   return (
-    <Section
-      id="services"
-      title={t('title')}
-      header={<p className="text-slate-400 text-lg m-0 mt-1">{t('subtitle')}</p>}
-    >
-      <div className="grid gap-6 md:grid-cols-3">
-        {SERVICE_KEYS.map((key) => (
-          <Card key={key} as="article">
-            <h3 className="text-base sm:text-lg font-semibold text-slate-100 mb-2">
-              {t(`${key}.title`)}
-            </h3>
-            <p className="text-slate-400 text-sm sm:text-[0.95rem] mb-4">
-              {t(`${key}.description`)}
-            </p>
-            <ul className="list-disc pl-5 space-y-1 text-sm text-slate-400">
-              {[1, 2, 3].map((item) => (
-                <li key={item}>{t(`${key}.item${item}`)}</li>
-              ))}
-            </ul>
-          </Card>
+    <section className="portfolio-container portfolio-services" id="services" aria-label={t('serviceLabel')}>
+      <div className="service-list">
+        {serviceKeys.map((service) => (
+          <div key={service} className="service-item" data-motion data-active={active === service}>
+            <h2>
+              <button type="button" aria-expanded={active === service} aria-controls={'service-' + service}
+                onClick={() => onSelect(service)}>{t('services.' + service + '.title')}</button>
+            </h2>
+            <p id={'service-' + service} hidden={active !== service}>{t('services.' + service + '.description')}</p>
+          </div>
         ))}
       </div>
-    </Section>
+      <div className="service-demo portfolio-grid" data-motion id="projects" role="region" aria-label={t('projectPreview')} tabIndex={-1}>
+        <div className="service-panel" key={active}>
+          {active === 'system' && <ProjectGallery captures={alonsoCaptures} project="Alonso Landscape"
+            browserLabel={t('privateSystem') + ' · Alonso Landscape'} />}
+          {active === 'web' && <OpmyShowcase />}
+          {active === 'support' && <SupportOptions />}
+        </div>
+      </div>
+    </section>
   )
 }

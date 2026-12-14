@@ -232,5 +232,246 @@
     "perfBlocking": "Cargando todos los recursos…",
     "perfLoadedCount": "Visibles",
     "perfChunkLoading": "Descargando chunk…"
+  },
+  "redesign": {
+    "navigation": "Principal",
+    "buildNav": "Arma tu sistema",
+    "contactNav": "Contacto",
+    "closeMenu": "Cerrar menú",
+    "openMenu": "Abrir menú",
+    "cta": "Cuéntame tu proyecto",
+    "headline": "Webs y sistemas\nque ponen en\norden tu negocio.",
+    "intro": "Hago páginas web y sistemas de gestión a la medida. Estos dos son trabajos reales.",
+    "windowHint": "Selecciona un proyecto para ver su galería.",
+    "galleryOpmy": "Ver la galería de OPMY",
+    "galleryAlonso": "Ver la galería de Alonso Landscape",
+    "pauseMotion": "Pausar el movimiento de fondo y las tarjetas",
+    "resumeMotion": "Reanudar el movimiento de fondo y las tarjetas",
+    "opmyLink": "Ver el sitio de OPMY",
+    "yourProject": "Tu proyecto",
+    "showOpmy": "Traer al frente el sitio de OPMY",
+    "showSystem": "Traer al frente el sistema de gestión",
+    "privateSystem": "Sistema privado",
+    "systemExample": "Vista de ejemplo",
+    "serviceLabel": "Servicios",
+    "projectPreview": "Vista previa del servicio",
+    "viewsLabel": "Vistas de la demostración",
+    "exampleData": "Datos de ejemplo",
+    "services": {
+      "system": {
+        "title": "Sistema de gestión a la medida",
+        "description": "Pedidos, proyectos, inventario, clientes y calendario, pensados para cómo trabajas hoy. Cada persona ve lo suyo."
+      },
+      "web": {
+        "title": "Página web o landing page",
+        "description": "Una página rápida y adaptable para explicar lo que haces y ayudar a tus clientes a contactarte."
+      },
+      "support": {
+        "title": "Soporte y mejoras",
+        "description": "Ajustes, mantenimiento y nuevas funciones a medida que cambia tu negocio."
+      }
+    },
+    "supportOptions": {
+      "heading": "¿Qué necesitas mejorar?",
+      "fix": {
+        "title": "Corregir un fallo",
+        "heading": "Recupera una función que dejó de operar",
+        "first": "Un formulario dejó de entregar mensajes.",
+        "second": "Una actualización rompió una pantalla o un flujo.",
+        "outcome": "Incluye diagnóstico, corrección y una prueba del flujo afectado."
+      },
+      "performance": {
+        "title": "Mejorar el rendimiento",
+        "heading": "Haz que tu sitio cargue mejor",
+        "first": "La portada tarda en cargar desde el celular.",
+        "second": "Las imágenes son pesadas o la pantalla salta mientras carga.",
+        "outcome": "Mido el problema, aplico los ajustes prioritarios y comparo el antes y el después."
+      },
+      "feature": {
+        "title": "Añadir una función",
+        "heading": "Adapta lo que ya tienes a un nuevo flujo",
+        "first": "Necesitas un campo nuevo en el formulario de cotización.",
+        "second": "Tu equipo necesita filtros o permisos adicionales.",
+        "outcome": "Acordamos el alcance y pruebas la nueva función antes de publicarla."
+      },
+      "contact": "Consultar una mejora"
+    },
+    "views": {
+      "overview": "Panel principal",
+      "orders": "Pedidos",
+      "inventory": "Inventario",
+      "suppliers": "Proveedores",
+      "stats": "Estadísticas",
+      "clients": "Clientes"
+    },
+    "buildTitle": "Arma el sistema de tu negocio.",
+    "buildIntro": "Cuatro pasos. Lo que armes aquí es lo que me escribes después.",
+    "businessStep": "Tu tipo de negocio",
+    "presetStep": "¿Qué quieres controlar?",
+    "modulesStep": "Ajusta los módulos",
+    "nameStep": "Cómo se llama tu negocio",
+    "requestSystem": "Pedir este sistema",
+    "previewMode": "Modo de vista previa",
+    "desktop": "Escritorio",
+    "mobile": "Móvil",
+    "modulesLabel": "Módulos",
+    "businesses": {
+      "field": "Servicios en campo",
+      "retail": "Tienda o distribuidor",
+      "food": "Restaurante o café"
+    },
+    "businessNames": {
+      "field": "Jardines del Valle",
+      "retail": "Tienda Central",
+      "food": "Café del Parque"
+    },
+    "presets": {
+      "general": "Sistema general",
+      "stock": "Gestor de inventario",
+      "tasks": "Labores internas",
+      "procurement": "Compras y proveedores",
+      "all": "Todo en uno"
+    },
+    "modules": {
+      "orders": "Pedidos",
+      "inventory": "Inventario",
+      "suppliers": "Proveedores",
+      "stats": "Estadísticas",
+      "clients": "Clientes",
+      "access": "Accesos por persona"
+    },
+    "draftBusiness": "Negocio: {{business}}",
+    "draftType": "Tipo: {{type}}",
+    "draftPreset": "Sistema: {{preset}}",
+    "draftModules": "Módulos: {{modules}}",
+    "sample": {
+      "mulch": "Mantillo",
+      "stone": "Piedra de río",
+      "turf": "Césped en rollo",
+      "soap": "Jabón",
+      "gloves": "Guantes",
+      "boxes": "Cajas",
+      "coffee": "Café",
+      "milk": "Leche",
+      "bread": "Pan"
+    },
+    "roles": {
+      "admin": "Administrador",
+      "sales": "Ventas",
+      "warehouse": "Bodega"
+    },
+    "metrics": {
+      "sales": "Ventas, 7 días",
+      "pending": "Pedidos pendientes",
+      "low": "Con stock bajo",
+      "reminder": "Recordatorios abiertos"
+    },
+    "orderStatus": {
+      "0": "Pendiente",
+      "1": "En camino",
+      "2": "Entregado"
+    },
+    "dashboard": {
+      "operation": "Operación",
+      "analysis": "Análisis",
+      "management": "Gestión",
+      "role": "Rol de demostración",
+      "remindersCount": "3 recordatorios",
+      "moduleCount_one": "{{count}} módulo",
+      "moduleCount_other": "{{count}} módulos",
+      "sales": "Ventas",
+      "salesChange": "+12% frente al período anterior",
+      "reminders": "Recordatorios",
+      "restock": "Reponer inventario",
+      "callback": "Llamar a un cliente",
+      "renew": "Renovar seguro",
+      "units": "unid.",
+      "newProduct": "Nuevo producto",
+      "quantity": "Cant.",
+      "add": "Agregar",
+      "added": "Se agregó {{name}}.",
+      "dataNote": "Prueba con tus propios datos de ejemplo.",
+      "empty": "Selecciona otro rol o activa más módulos para ver datos."
+    },
+    "aboutTitle": "Sobre mí",
+    "bio": "Soy estudiante de Ingeniería de Software en la Universidad de Santander (grado esperado en enero de 2027). Desarrollo páginas web y sistemas de gestión a la medida desde Bucaramanga, Colombia, para clientes en EE. UU. y Australia. Cada entrega se prueba y se valida contigo, paso a paso.",
+    "resume": "Ver CV",
+    "profileStats": {
+      "clients": "clientes internacionales",
+      "countries": "países: EE. UU. y Australia",
+      "support": "soporte después del lanzamiento"
+    },
+    "tools": "Herramientas",
+    "spanish": "Español nativo",
+    "english": "Inglés B1",
+    "processTitle": "Cómo abordo un proyecto",
+    "steps": {
+      "talk": {
+        "title": "Conversamos",
+        "description": "Entiendo qué necesitas y qué problema quieres resolver."
+      },
+      "plan": {
+        "title": "Acordamos",
+        "description": "Definimos qué se hará, en qué orden y cuánto cuesta, por módulos."
+      },
+      "build": {
+        "title": "Construyo y te muestro",
+        "description": "Avanzamos por partes y puedes revisar cada entrega."
+      },
+      "deliver": {
+        "title": "Entrego y te acompaño",
+        "description": "Dejo el proyecto en marcha y puedo ayudarte después del lanzamiento."
+      }
+    },
+    "contactTitle": "Cuéntame qué necesitas.",
+    "contactIntro": "Respondo directamente por correo. Cuéntame de tu negocio y de lo que hoy haces a mano.",
+    "yourSystem": "Tu sistema armado",
+    "emailLink": "Escribirme por correo",
+    "messageLabel": "Cuéntame qué necesitas",
+    "invalidEmail": "Escribe un correo válido.",
+    "interestLabel": "Me interesa",
+    "interests": {
+      "system": "Sistema a la medida",
+      "web": "Página web",
+      "support": "Soporte y mejoras"
+    },
+    "emailSubject": "Consulta sobre un proyecto",
+    "mailNote": "Al enviar, se abre tu correo con el mensaje ya escrito.",
+    "mailReady": "Mensaje listo para enviar desde tu aplicación de correo.",
+    "footerNote": "El configurador usa datos de ejemplo. Las galerías muestran capturas de los proyectos.",
+    "exploreOpmy": "Explorar OPMY aquí",
+    "coverOpmy": "Portada del sitio de OPMY Pacific Group",
+    "coverAlonso": "Panel de gestión de Alonso Landscape",
+    "opmyPreviewMode": "Vista de OPMY",
+    "liveWebsite": "Sitio interactivo",
+    "screenCaptures": "Capturas",
+    "liveLoading": "Cargando el sitio de OPMY…",
+    "liveUnavailable": "La vista en vivo no está disponible. Puedes explorar las capturas o abrir el sitio original.",
+    "opmyFrameTitle": "Sitio interactivo de OPMY Pacific Group",
+    "expandCapture": "Ver en grande",
+    "zoomCapture": "Ampliar",
+    "fitCapture": "Ajustar al ancho",
+    "previousCapture": "Captura anterior",
+    "nextCapture": "Siguiente captura",
+    "closeCapture": "Cerrar vista ampliada",
+    "captureAlt": "Captura de {{project}} · {{page}}",
+    "captureLabels": {
+      "dashboard": "Panel principal",
+      "calendarDashboard": "Segundo panel",
+      "worksheets": "Hojas de trabajo",
+      "workCalendar": "Calendario de trabajo",
+      "orderCalendar": "Calendario de órdenes",
+      "orderHistory": "Historial de órdenes",
+      "progress": "Avance de trabajo",
+      "worker": "Vista del trabajador",
+      "home": "Inicio",
+      "services": "Servicios",
+      "solar": "Paneles solares",
+      "pressure": "Lavado a presión",
+      "facade": "Fachadas en altura",
+      "maintenance": "Mantenimiento",
+      "estimates": "Cotización",
+      "contact": "Contacto"
+    }
   }
 }

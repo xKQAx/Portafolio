@@ -1,63 +1,24 @@
 import { useTranslation } from 'react-i18next'
-import { Section } from '../ui/Section'
 import { contactInfo } from '../../config/site'
 import { ContactForm } from './ContactForm'
 
-export function Contact() {
-  const { t } = useTranslation('translation', { keyPrefix: 'contact' })
-  const whatsappUrl = `https://wa.me/${contactInfo.whatsappPhone}?text=${encodeURIComponent(
-    t('whatsappMessage'),
-  )}`
-
+export function Contact({ draft }: { draft: { text: string; modules: string[] } | null }) {
+  const { t } = useTranslation('translation', { keyPrefix: 'redesign' })
   return (
-    <Section
-      id="contact"
-      title={t('title')}
-      header={
-        <p className="text-slate-400 text-lg m-0 mt-1">{t('subtitle')}</p>
-      }
-    >
-      <div className="grid gap-8 sm:gap-10 md:grid-cols-2 md:gap-12 items-start">
-        <div className="space-y-4 min-w-0">
-          <p className="text-slate-400 text-sm sm:text-base m-0 break-words">
-            <strong className="text-slate-200">{t('email')}:</strong>{' '}
-            <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
-          </p>
-          <p className="text-slate-400 text-sm sm:text-base m-0 break-words">
-            <strong className="text-slate-200">WhatsApp:</strong>{' '}
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              {t('whatsappLabel')}
-            </a>
-          </p>
-          <p className="text-slate-400 text-sm sm:text-base m-0 break-words">
-            <strong className="text-slate-200">{t('phone')}:</strong>{' '}
-            <a href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}>
-              {contactInfo.phone}
-            </a>
-          </p>
-          <p className="text-slate-400 text-sm sm:text-base m-0 break-words">
-            <strong className="text-slate-200">GitHub:</strong>{' '}
-            <a
-              href={contactInfo.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              xKQAx
-            </a>
-          </p>
-          <p className="text-slate-400 text-sm sm:text-base m-0 break-words">
-            <strong className="text-slate-200">{t('linkedIn')}:</strong>{' '}
-            <a
-              href={contactInfo.linkedInUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              santiago-cacua-villamizar
-            </a>
-          </p>
-        </div>
-        <ContactForm />
+    <section className="portfolio-container contact-section" id="contact" aria-labelledby="contact-title">
+      <div className="contact-copy">
+        <h2 id="contact-title" data-motion>{t('contactTitle')}</h2>
+        <p data-motion>{t('contactIntro')}</p>
+        {draft && <div className="contact-draft" role="status">
+          <h3>{t('yourSystem')}</h3>
+          {draft.modules.length > 0 && <ul className="chip-list about-tools">
+            {draft.modules.map((module) => <li key={module}>{module}</li>)}
+          </ul>}
+        </div>}
+        <p className="contact-email"><a href={'mailto:' + contactInfo.email}>{contactInfo.email}</a></p>
+        <a className="portfolio-button button-outline" href={'mailto:' + contactInfo.email} data-motion>{t('emailLink')}</a>
       </div>
-    </Section>
+      <ContactForm draft={draft?.text} />
+    </section>
   )
 }
