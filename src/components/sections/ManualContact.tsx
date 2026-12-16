@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import type { Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { contactInfo } from '../../config/site'
 import { createContactEmail } from '../../lib/contactEmail'
 import type { ContactSubmission } from '../../lib/contactEmail'
 
-export function ManualContact({ submission }: { submission: ContactSubmission }) {
+export function ManualContact({ submission, headingRef }: { submission: ContactSubmission; headingRef: Ref<HTMLHeadingElement> }) {
   const { t } = useTranslation('translation', { keyPrefix: 'redesign' })
   const [copied, setCopied] = useState<'html' | 'text' | 'error'>()
   const { subject, text, html } = createContactEmail(submission)
@@ -30,7 +31,7 @@ export function ManualContact({ submission }: { submission: ContactSubmission })
 
   return (
     <section className="manual-contact" aria-labelledby="manual-contact-title">
-      <h3 id="manual-contact-title">{t('manualMailTitle')}</h3>
+      <h3 id="manual-contact-title" ref={headingRef} tabIndex={-1}>{t('manualMailTitle')}</h3>
       <p>{t('manualMailIntro')}</p>
       <iframe title={t('mailPreview')} sandbox=""
         srcDoc={'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0">' + html + '</body>'}

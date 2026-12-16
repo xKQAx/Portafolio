@@ -22,11 +22,12 @@ export function ContactForm({ draft, onSent }: { draft?: string; onSent: () => v
   const sending = useRef(false)
   const messageInput = useRef<HTMLTextAreaElement>(null)
   const submitButton = useRef<HTMLButtonElement>(null)
+  const manualHeading = useRef<HTMLHeadingElement>(null)
 
   const text = message.trim() || draft?.trim()
   const includeSystem = systemInterest ?? Boolean(draft)
   const currentInterests: Interest[] = includeSystem ? ['system', ...selected] : selected
-  const delivered = status === 'success'
+  const notice = status === 'success' || status === 'error' ? status : undefined
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -145,19 +146,27 @@ export function ContactForm({ draft, onSent }: { draft?: string; onSent: () => v
         {status === 'sending' ? t('contact.form.sending') : t(endpoint ? 'contact.form.submit' : 'redesign.prepareMail')}
       </button>
       <p className="form-note" role="status">
-        {status === 'error' && t('redesign.deliveryUnconfirmed')}
         {status === 'manual' && t('redesign.mailReady')}
         {status === 'idle' && !endpoint && t('redesign.mailNote')}
       </p>
-      {manual && <ManualContact submission={manual} />}
+      {manual && <ManualContact submission={manual} headingRef={manualHeading} />}
       {createPortal(
-        <div className="contact-success-toast" data-visible={delivered || undefined}>
-          {delivered && <span className="contact-success-icon" aria-hidden="true">✓</span>}
-          <p role="status" aria-atomic="true">
-            {delivered && <><strong>{t('contact.form.sentTitle')}</strong>{t('contact.form.success')}</>}
-          </p>
-          {delivered && (
-            <button type="button" className="contact-success-close" aria-label={t('contact.form.dismissSuccess')}
+        <div className="contact-notice" data-variant={notice}>
+          {notice && <span className="contact-notice-icon" aria-hidden="true">{notice === 'success' ? '✓' : '!'}</span>}
+          <div>
+            <p role="status" aria-atomic="true">
+              {notice === 'success' && <><strong>{t('contact.form.sentTitle')}</strong>{t('contact.form.success')}</>}
+              {notice === 'error' && <><strong>{t('contact.form.unconfirmedTitle')}</strong>{t('redesign.deliveryUnconfirmed')}</>}
+            </p>
+            {notice === 'error' && (
+              <button type="button" className="contact-notice-action" onClick={() => {
+                setStatus('idle')
+                manualHeading.current?.focus()
+              }}>{t('contact.form.viewDraft')}</button>
+            )}
+          </div>
+          {notice && (
+            <button type="button" className="contact-notice-close" aria-label={t('contact.form.dismissNotice')}
               onClick={() => {
                 setStatus('idle')
                 submitButton.current?.focus({ preventScroll: true })
