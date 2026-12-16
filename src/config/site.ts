@@ -25,6 +25,8 @@ export const opmyUrl = projectsMeta.find(({ id }) => id === 'opmy')?.url
 export const formspreeEndpoint =
   (import.meta.env.VITE_FORMSPREE_ENDPOINT as string) || ''
 
+export const portfolioContactUrl = import.meta.env.VITE_PORTFOLIO_CONTACT_URL?.trim() || ''
+
 /** Ruta pública para la foto/avatar (sobre mí). Colocar avatar.jpg en public/; si no existe, se usa placeholder. */
 export const avatarPath = `${import.meta.env.BASE_URL}avatar.jpg`
 

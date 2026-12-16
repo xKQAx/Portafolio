@@ -67,7 +67,7 @@ function App() {
         <SystemBuilder onRequest={setDraft} />
         <About />
         <Process />
-        <Contact draft={draft} />
+        <Contact draft={draft} onSent={() => setDraft((current) => current === draft ? null : current)} />
       </main>
       <Footer />
     </>

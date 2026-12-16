@@ -760,3 +760,18 @@ html:has(.capture-dialog[open]) { overflow: hidden; }
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
+
+.manual-contact {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--kqa-line);
+  border-radius: 12px;
+  background: var(--kqa-bg);
+}
+.manual-contact h3 { font-size: 18px; font-weight: 750; }
+.manual-contact p { color: var(--kqa-muted); font-size: 13px; }
+.manual-contact iframe { width: 100%; height: clamp(280px, 49vh, 420px); border: 0; border-radius: 8px; background: #edf2f9; color-scheme: light; }
+.manual-contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.manual-contact-actions .portfolio-button { font-size: 13px; }

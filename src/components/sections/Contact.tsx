@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { contactInfo } from '../../config/site'
 import { ContactForm } from './ContactForm'
 
-export function Contact({ draft }: { draft: { text: string; modules: string[] } | null }) {
+export function Contact({ draft, onSent }: { draft: { text: string; modules: string[] } | null; onSent: () => void }) {
   const { t } = useTranslation('translation', { keyPrefix: 'redesign' })
   return (
     <section className="portfolio-container contact-section" id="contact" aria-labelledby="contact-title">
@@ -18,7 +18,7 @@ export function Contact({ draft }: { draft: { text: string; modules: string[] } 
         <p className="contact-email"><a href={'mailto:' + contactInfo.email}>{contactInfo.email}</a></p>
         <a className="portfolio-button button-outline" href={'mailto:' + contactInfo.email} data-motion>{t('emailLink')}</a>
       </div>
-      <ContactForm draft={draft?.text} />
+      <ContactForm draft={draft?.text} onSent={onSent} />
     </section>
   )
 }
