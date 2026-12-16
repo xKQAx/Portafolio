@@ -5,7 +5,6 @@ import type { ServiceKey } from './config/projects'
 import { Header } from './components/layout/Header'
 import { MotionBackdrop } from './components/layout/MotionBackdrop'
 import { Footer } from './components/layout/Footer'
-import { SeoHead } from './components/layout/SeoHead'
 import { Hero } from './components/sections/Hero'
 import { Services } from './components/sections/Services'
 import { SystemBuilder } from './components/sections/SystemBuilder'
@@ -58,7 +57,6 @@ function App() {
 
   return (
     <>
-      <SeoHead />
       <MotionBackdrop moving={moving} />
       <Header ambientPaused={ambientPaused} onToggleAmbient={toggleAmbient} />
       <main ref={main} data-ambient={moving ? 'running' : 'paused'}>
