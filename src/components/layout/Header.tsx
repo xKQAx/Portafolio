@@ -15,7 +15,9 @@ export function Header({ ambientPaused, onToggleAmbient }: { ambientPaused: bool
       }
     }}>
       <div className="portfolio-container header-inner">
-        <a className="site-brand" href="#hero" onClick={() => setOpen(false)}>KQA</a>
+        <a className="site-brand" href="#hero" onClick={() => setOpen(false)}>
+          <img src={`${import.meta.env.BASE_URL}kqa-logo.png`} width={400} height={300} alt="KQA" />
+        </a>
         <button ref={toggle} type="button" className="menu-toggle" aria-label={t(open ? 'closeMenu' : 'openMenu')}
           aria-controls="portfolio-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span /><span /><span />

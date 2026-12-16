@@ -37,8 +37,10 @@ export function ManualContact({ submission, headingRef }: { submission: ContactS
         srcDoc={'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0">' + html + '</body>'}
       />
       <div className="manual-contact-actions">
-        <a className="portfolio-button button-outline" href={mailto}>{t('openMailApp')}</a>
-        <button className="portfolio-button button-outline" type="button" onClick={copyEmail}>{t('copyFormattedMail')}</button>
+        <a className="portfolio-button" href={mailto} onClick={copyEmail}>{t('copyAndOpenMail')}</a>
+        {(copied === 'error' || copied === 'text') && (
+          <button className="portfolio-button button-outline" type="button" onClick={copyEmail}>{t('copyFormattedMail')}</button>
+        )}
       </div>
       <p className="form-note" role="status">
         {copied === 'html' && t('copiedFormattedMail')}
