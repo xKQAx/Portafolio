@@ -16,6 +16,12 @@ export function Header({ ambientPaused, onToggleAmbient }: { ambientPaused: bool
     }}>
       <div className="portfolio-container header-inner">
         <a className="site-brand" href="#hero" onClick={() => setOpen(false)}>
+          <svg className="site-brand-filter" width={0} height={0} aria-hidden="true" focusable="false">
+            <filter id="kqa-logo-transparency" colorInterpolationFilters="sRGB">
+              {/* Remove the navy background while retaining the original white and blue mark. */}
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 1.65 0 -.42" />
+            </filter>
+          </svg>
           <img src={`${import.meta.env.BASE_URL}kqa-logo.png`} width={400} height={300} alt="KQA" />
         </a>
         <button ref={toggle} type="button" className="menu-toggle" aria-label={t(open ? 'closeMenu' : 'openMenu')}
