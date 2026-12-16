@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { portfolioContactUrl, formspreeEndpoint } from '../../config/site'
 import { contactLimits, createContactEmail, interests } from '../../lib/contactEmail'
@@ -20,10 +21,12 @@ export function ContactForm({ draft, onSent }: { draft?: string; onSent: () => v
   const [messageInvalid, setMessageInvalid] = useState(false)
   const sending = useRef(false)
   const messageInput = useRef<HTMLTextAreaElement>(null)
+  const submitButton = useRef<HTMLButtonElement>(null)
 
   const text = message.trim() || draft?.trim()
   const includeSystem = systemInterest ?? Boolean(draft)
   const currentInterests: Interest[] = includeSystem ? ['system', ...selected] : selected
+  const delivered = status === 'success'
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -138,16 +141,33 @@ export function ContactForm({ draft, onSent }: { draft?: string; onSent: () => v
         </div>
       </fieldset>
       <input type="text" name="_gotcha" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button className="portfolio-button" type="submit" disabled={status === 'sending'}>
+      <button ref={submitButton} className="portfolio-button" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? t('contact.form.sending') : t(endpoint ? 'contact.form.submit' : 'redesign.prepareMail')}
       </button>
       <p className="form-note" role="status">
-        {status === 'success' && t('contact.form.success')}
         {status === 'error' && t('redesign.deliveryUnconfirmed')}
         {status === 'manual' && t('redesign.mailReady')}
         {status === 'idle' && !endpoint && t('redesign.mailNote')}
       </p>
       {manual && <ManualContact submission={manual} />}
+      {createPortal(
+        <div className="contact-success-toast" data-visible={delivered || undefined}>
+          {delivered && <span className="contact-success-icon" aria-hidden="true">✓</span>}
+          <p role="status" aria-atomic="true">
+            {delivered && <><strong>{t('contact.form.sentTitle')}</strong>{t('contact.form.success')}</>}
+          </p>
+          {delivered && (
+            <button type="button" className="contact-success-close" aria-label={t('contact.form.dismissSuccess')}
+              onClick={() => {
+                setStatus('idle')
+                submitButton.current?.focus({ preventScroll: true })
+              }}>
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+        </div>,
+        document.body,
+      )}
     </form>
   )
 }
