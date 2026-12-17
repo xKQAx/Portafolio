@@ -5,6 +5,8 @@ Idiomas: español e inglés (detección automática y selector manual).
 
 ## Desarrollo local
 
+Requiere Node.js 22.12 o superior. GitHub Actions usa Node.js 24.
+
 ```bash
 npm install
 npm run dev
